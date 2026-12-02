@@ -1,6 +1,6 @@
 {
-  "name": "My Website",
-  "shortName": "My Website",
+  "name": "My museun",
+  "shortName": "My museun",
   "url": "https://example.com",
   "tagline": "",
   "footerTagline": "",
@@ -10,7 +10,7 @@
   "foundedYear": "",
   "themeColor": "#FFFFFF",
   "brand": {
-    "logoText": "My Website",
+    "logoText": "My museun",
     "logo": "",
     "logoDark": "",
     "logoMark": "/assets/img/logo-mark.svg",
