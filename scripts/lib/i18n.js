@@ -37,9 +37,11 @@ export function languageName(code, inLanguage = code) {
 
 /**
  * The site's languages, checked: `primary` ({ code, label, locale }) and `others`, the ones pages
- * may be translated into (never the primary one, each once, only valid codes).
+ * may be translated into (never the primary one, each once, only valid codes). A language marked
+ * `hidden: true` stays the site's (its translations are kept and translated) but isn't shown to
+ * visitors: `others` leaves it out unless `includeHidden` (previews, translate.js).
  */
-export function siteLanguages(site = {}) {
+export function siteLanguages(site = {}, { includeHidden = false } = {}) {
   const primaryCode = isLanguageCode(site.language) ? site.language : 'en';
   const primary = {
     code: primaryCode,
@@ -52,7 +54,9 @@ export function siteLanguages(site = {}) {
     const code = typeof item === 'string' ? item : item?.code;
     if (!isLanguageCode(code) || seen.has(code.toLowerCase())) continue;
     seen.add(code.toLowerCase());
-    others.push({ code, label: clean(item?.label) || languageName(code), locale: clean(item?.locale) || code.replace('-', '_') });
+    const hidden = item?.hidden === true;
+    if (hidden && !includeHidden) continue;
+    others.push({ code, label: clean(item?.label) || languageName(code), locale: clean(item?.locale) || code.replace('-', '_'), hidden });
   }
   return { primary, others, all: [primary, ...others], multilingual: others.length > 0 };
 }
@@ -140,6 +144,8 @@ export function localiseNav(nav, urls, labels = {}) {
 export function alternatesByUrl(entries, languages) {
   const groups = new Map();
   for (const entry of entries) {
+    // A page shown in another language without a translation yet isn't one: search engines hear only of real ones.
+    if (entry.fallback) continue;
     const key = entry.translationOf || entry.url;
     if (!groups.has(key)) groups.set(key, new Map());
     groups.get(key).set(entry.lang, entry);
@@ -158,6 +164,61 @@ export function alternatesByUrl(entries, languages) {
 }
 
 /**
+ * The language dropdown's links for every page of a multilingual site: `switcherLinks(entry)` gives
+ * [{ code, label, url, current, ariaCurrent }] in the site's language order. Every page exists in
+ * every language the site shows (a page not translated yet is built there with its own words, see
+ * `fallback` in lib/content.js), so each language leads to the same page in that language.
+ * Null for a site in one language (it never shows the dropdown).
+ */
+export function languageSwitcher(languages) {
+  if (!languages.multilingual) return () => null;
+  return (entry) => {
+    const original = entry.translationOf || entry.url;
+    const current = entry.lang || languages.primary.code;
+    return languages.all.map((language) => {
+      const here = language.code === current;
+      const url = language.code === languages.primary.code ? original : translatedUrl(original, language.code);
+      return { code: language.code, label: language.label, url, current: here, ariaCurrent: here ? ' aria-current="true"' : '' };
+    });
+  };
+}
+
+/**
+ * How the language menu behaves, from site.config.json → languageMenu: `show` (default true) puts
+ * the dropdown at the top of every page of a multilingual site, false leaves it out (the pages in
+ * each language are still built); `remember` (default false) keeps a visitor in the language they
+ * picked for as long as their tab is open (sessionStorage, in assets/js/site.js).
+ */
+export function languageMenuSettings(site = {}) {
+  const menu = site.languageMenu && typeof site.languageMenu === 'object' ? site.languageMenu : {};
+  return { show: menu.show !== false, remember: menu.remember === true };
+}
+
+/** Where a language's version of a content/data file lives: content/translations/<code>/data/<name>.json. */
+export const dataPath = (code, name) => `${TRANSLATIONS_DIR}/${code}/data/${name}.json`;
+
+/** The hashes of the content/data files each translated data file was made from: { "<name>": "<hash>" }. */
+export const dataSourcesPath = (code) => `${TRANSLATIONS_DIR}/${code}/data/_sources.json`;
+
+/** Shared files that aren't wording to translate: the menu has menu.json, the rest are addresses and code. */
+export const UNTRANSLATED_DATA = new Set(['navigation', 'redirects', 'scripts']);
+
+/**
+ * `base` (a content/data file) with the strings `over` (its translation) gives in their place:
+ * objects by key, lists by position, only where both have the same kind of value, so a translation
+ * that's out of step never breaks a page.
+ */
+export function mergeData(base, over) {
+  if (typeof base === 'string') return typeof over === 'string' && over.trim() ? over : base;
+  if (Array.isArray(base)) return Array.isArray(over) ? base.map((item, i) => mergeData(item, over[i])) : base;
+  if (base && typeof base === 'object') {
+    if (!over || typeof over !== 'object' || Array.isArray(over)) return base;
+    return Object.fromEntries(Object.entries(base).map(([key, value]) => [key, mergeData(value, over[key])]));
+  }
+  return base;
+}
+
+/**
  * Each language's translation status for every page: { code, label, pages: [{ file, url, title,
  * translation, status }] } with status "translated", "outdated" (the page changed since) or
  * "missing". `readSource(file)` gives a page's file text, for its current hash.
@@ -166,9 +227,18 @@ export function translationStatus(model, readSource) {
   const { languages } = model;
   const sources = model.all.filter((entry) => !entry.translationOf && !entry.notFound && String(entry.sourceFile).split('\\').join('/').startsWith('content/'));
   const labels = menuLabels(model.nav);
+  const dataNames = Object.keys(model.data || {}).filter((name) => !UNTRANSLATED_DATA.has(name));
   return languages.others.map((language) => ({
     code: language.code,
     label: language.label,
+    hidden: language.hidden === true,
+    // The shared wording in content/data: each file translated, changed since, or not yet.
+    data: dataNames.map((name) => {
+      const own = model.dataTranslations?.[language.code]?.[name];
+      const made = model.dataSources?.[language.code]?.[name];
+      const now = sourceHash(readSource(`content/data/${name}.json`));
+      return { name, file: `content/data/${name}.json`, status: !own ? 'missing' : made && made !== now ? 'outdated' : 'translated' };
+    }),
     // The menu's wording (menu.json): how many of its labels have a translation.
     menu: { total: labels.length, translated: labels.filter((l) => typeof model.menuTranslations?.[language.code]?.[l] === 'string').length },
     pages: sources.map((entry) => {

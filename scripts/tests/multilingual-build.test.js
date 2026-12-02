@@ -59,7 +59,7 @@ describe('a multilingual site', () => {
       assert.match(html, /<link rel="alternate" hreflang="fr" href="https:\/\/example.com\/fr\/about.html">/);
       assert.match(html, /hreflang="x-default" href="https:\/\/example.com\/about.html"/);
     }
-    assert.doesNotMatch(read(dir, 'dist/contact.html'), /hreflang/, 'a page in one language has none');
+    assert.doesNotMatch(read(dir, 'dist/contact.html'), /<link rel="alternate" hreflang/, 'a page in one language has none');
   });
 
   test('shows a language switcher marking the current language', () => {
@@ -69,12 +69,27 @@ describe('a multilingual site', () => {
     assert.match(fr, /<a href="\/about.html" hreflang="en" lang="en" class/);
     assert.match(fr, />Français</);
     assert.match(fr, /<summary[^>]*aria-label="Choose a language">[\s\S]*?<span lang="fr">Français<\/span>/, 'a dropdown showing the current language');
-    assert.doesNotMatch(read(dir, 'dist/contact.html'), /data-language-switcher/);
+    // Contact has no French translation: French still leads to /fr/contact.html, and Google hears of no alternate.
+    const contact = read(dir, 'dist/contact.html');
+    assert.match(contact, /data-language-switcher/);
+    assert.match(contact, /<a href="\/fr\/contact.html" hreflang="fr" lang="fr"/);
+    assert.doesNotMatch(contact, /<link rel="alternate" hreflang/);
+  });
+
+  test("a page not translated yet is still in every language: its own words, that language's menus, not for search engines", () => {
+    const fr = read(dir, 'dist/fr/contact.html');
+    assert.match(fr, /<h1>Contact<\/h1>/, "the page's own words");
+    assert.match(fr, /<html lang="en">/, 'its words are English');
+    assert.match(fr, />\s*Nous écrire/, 'the French menu wording');
+    assert.match(fr, /<meta name="robots" content="noindex/);
+    assert.match(fr, /<link rel="canonical" href="https:\/\/example.com\/contact.html">/);
+    assert.match(fr, /aria-current="true"[^>]*>Français/, 'the dropdown says French is chosen');
+    assert.doesNotMatch(read(dir, 'dist/sitemap.xml'), /fr\/contact.html/, 'not in the sitemap');
   });
 
   test("menus on a translated page use that language's wording from menu.json, where there is some", () => {
     const fr = read(dir, 'dist/fr/index.html');
-    assert.match(fr, /href="\/contact.html"[^>]*>\s*Nous écrire/);
+    assert.match(fr, /href="\/fr\/contact.html"[^>]*>\s*Nous écrire/);
     assert.match(fr, /href="\/fr\/about.html"[^>]*>\s*About/, 'no French wording for About, so as it is');
     assert.doesNotMatch(read(dir, 'dist/index.html'), /Nous écrire/, 'never on the English pages');
   });
@@ -82,7 +97,8 @@ describe('a multilingual site', () => {
   test("menus on a translated page lead to that language's pages where they exist", () => {
     const fr = read(dir, 'dist/fr/index.html');
     assert.match(fr, /href="\/fr\/about.html"/);
-    assert.match(fr, /href="\/contact.html"/, 'no French contact page, so the English one');
+    assert.match(fr, /href="\/fr\/contact.html"/, "the French contact page, though it isn't translated yet");
+    assert.doesNotMatch(fr, /href="\/contact.html"/, 'never back to English from the menus');
     assert.doesNotMatch(read(dir, 'dist/index.html'), /href="\/fr\/about.html"[^>]*>About/);
   });
 
@@ -125,6 +141,77 @@ describe('a multilingual site', () => {
     assert.deepEqual(report.languages[0].menu, { total: 2, translated: 1 }, 'About and Contact; only Contact has French wording');
     assert.deepEqual(fr, { '/': 'translated', '/about.html': 'outdated', '/contact.html': 'missing' });
     assert.equal(report.orphans[0].file, 'content/translations/fr/pages/gone.md');
+  });
+});
+
+describe('shared wording and hidden languages', () => {
+  test("a page in another language shows that language's shared wording, even before the page is translated", () => {
+    const dir = makeSite(
+      {
+        ...FILES,
+        'content/data/greeting.json': JSON.stringify({ text: 'Welcome in' }),
+        'content/translations/fr/data/greeting.json': JSON.stringify({ text: 'Bienvenue' }),
+        'content/pages/hello.md': page('title: Hello\ndescription: A page that shows shared wording from content data.', '<p class="greeting">{{ data.greeting.text }}</p>'),
+      },
+      { config: { language: 'en', languages: [{ code: 'fr' }] } },
+    );
+    try {
+      assert.equal(run(dir, 'build.js').status, 0);
+      assert.match(read(dir, 'dist/hello.html'), /<p class="greeting">Welcome in<\/p>/);
+      assert.match(read(dir, 'dist/fr/hello.html'), /<p class="greeting">Bienvenue<\/p>/);
+    } finally {
+      removeSite(dir);
+    }
+  });
+
+  test('a hidden language is kept and shown in previews, never to visitors', () => {
+    const dir = makeSite(
+      { ...FILES, 'content/translations/fr/pages/about.md': page('title: À propos\ndescription: Qui nous sommes et comment nous faisons notre pain.', '<h1>À propos</h1>') },
+      { config: { language: 'en', languages: [{ code: 'fr', hidden: true }] } },
+    );
+    try {
+      assert.equal(run(dir, 'build.js').status, 0);
+      assert.ok(!fs.existsSync(path.join(dir, 'dist/fr/about.html')), 'not published');
+      assert.doesNotMatch(read(dir, 'dist/about.html'), /data-language-switcher/);
+      assert.equal(run(dir, 'build.js', ['--drafts']).status, 0);
+      assert.match(read(dir, 'dist/fr/about.html'), /<h1>À propos<\/h1>/, 'the preview has it');
+      assert.match(read(dir, 'dist/about.html'), /data-language-switcher/);
+      assert.match(run(dir, 'translate.js', ['--status']).out, /\[hidden from visitors\]/);
+      run(dir, 'translate.js', ['--show=fr']);
+      assert.equal(JSON.parse(read(dir, 'site.config.json')).languages[0].hidden, undefined);
+      assert.equal(run(dir, 'build.js').status, 0);
+      assert.ok(fs.existsSync(path.join(dir, 'dist/fr/about.html')), 'shown again');
+    } finally {
+      removeSite(dir);
+    }
+  });
+});
+
+describe('the language menu settings', () => {
+  test('menu off: no dropdown on any page, the pages in each language still built; on with remember: marked for site.js', () => {
+    const files = { ...FILES, 'content/translations/fr/pages/about.md': page('title: À propos\ndescription: Qui nous sommes et comment nous faisons notre pain.', '<h1>À propos</h1>') };
+    const dir = makeSite(files, { config: { language: 'en', languages: [{ code: 'fr' }] } });
+    try {
+      // The default: shown everywhere, not remembering.
+      assert.equal(run(dir, 'build.js').status, 0);
+      assert.match(read(dir, 'dist/index.html'), /<div data-language-switcher class=/);
+      assert.match(run(dir, 'translate.js', ['--status', '--json=.git-status.json']).out, /Site language/);
+      assert.deepEqual(JSON.parse(read(dir, '.git-status.json')).menu, { show: true, remember: false });
+
+      assert.equal(run(dir, 'translate.js', ['--menu=off']).status, 0);
+      assert.deepEqual(JSON.parse(read(dir, 'site.config.json')).languageMenu, { show: false, remember: false });
+      assert.equal(run(dir, 'build.js').status, 0);
+      for (const file of ['dist/index.html', 'dist/about.html', 'dist/fr/about.html', 'dist/fr/index.html']) assert.doesNotMatch(read(dir, file), /data-language-switcher/, file);
+      assert.match(read(dir, 'dist/fr/about.html'), /<h1>À propos<\/h1>/, 'the French pages are still there');
+      assert.match(read(dir, 'dist/about.html'), /<link rel="alternate" hreflang="fr"/, 'and still told to search engines');
+
+      assert.equal(run(dir, 'translate.js', ['--menu=on', '--remember=on']).status, 0);
+      assert.equal(run(dir, 'build.js').status, 0);
+      assert.match(read(dir, 'dist/contact.html'), /<div data-language-switcher data-remember class=/);
+      assert.notEqual(run(dir, 'translate.js', ['--menu=maybe']).status, 0, 'on or off only');
+    } finally {
+      removeSite(dir);
+    }
   });
 });
 
@@ -195,8 +282,13 @@ describe('npm run translate', () => {
     try {
       const result = await runAsync(dir, 'translate.js', ['de'], { ANTHROPIC_API_KEY: 'test', ANTHROPIC_BASE_URL: claude.url, TWINSTACK_MODEL: 'claude-test' });
       assert.equal(result.status, 0, result.out);
-      assert.equal(claude.requests.length, 3, `the menu, then home and about; contact is already done
-${result.out}`);
+      const asked = (start) => claude.requests.filter((b) => b.messages[0].content.startsWith(start)).length;
+      assert.equal(asked('Translate these menu labels'), 1, result.out);
+      assert.equal(asked('Translate this file'), 2, 'home and about; contact is already done');
+      // The shared wording: every content/data file but navigation, redirects and scripts.
+      assert.equal(asked('Translate the strings in content/data/'), 3, 'company, faq and testimonials');
+      assert.ok(fs.existsSync(path.join(dir, 'content/translations/de/data/company.json')));
+      assert.match(read(dir, 'content/translations/de/data/_sources.json'), /"company": "h[0-9a-f]{12}"/);
       assert.deepEqual(JSON.parse(read(dir, 'content/translations/de/menu.json')), MENU_DE);
       assert.match(read(dir, 'content/translations/de/pages/about.md'), /title: Über uns/);
       const built = run(dir, 'build.js');

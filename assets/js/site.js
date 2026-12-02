@@ -109,3 +109,30 @@
     open().forEach(function (d) { d.open = false; d.querySelector('summary').focus(); });
   });
 })();
+
+// "Remember the visitor's language" (site.config.json → languageMenu.remember, data-remember on the
+// switcher): the language a visitor picks is kept for as long as their tab is open (sessionStorage,
+// gone when the tab closes), and a page in another language moves to that language's version of
+// itself. Nothing is stored until the visitor picks a language, and never without data-remember.
+(function () {
+  var KEY = 'twinstack-language';
+  var menu = document.querySelector('[data-language-switcher][data-remember]');
+  if (!menu) return;
+  var store = function (code) { try { sessionStorage.setItem(KEY, code); } catch (e) { /* private mode: nothing kept */ } };
+  menu.addEventListener('click', function (event) {
+    var link = event.target.closest && event.target.closest('a[hreflang]');
+    if (link) store(link.getAttribute('hreflang'));
+  });
+  var wanted = null;
+  try { wanted = sessionStorage.getItem(KEY); } catch (e) { wanted = null; }
+  if (!wanted) return;
+  var current = menu.querySelector('a[aria-current]');
+  if (current && current.getAttribute('hreflang') === wanted) return;
+  var links = menu.querySelectorAll('a[hreflang]');
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute('hreflang') === wanted) {
+      location.replace(links[i].href + location.hash);
+      return;
+    }
+  }
+})();

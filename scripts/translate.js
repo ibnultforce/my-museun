@@ -19,8 +19,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadSite, readJson, ROOT } from './lib/content.js';
-import { isLanguageCode, languageName, menuLabels, menuPath, siteLanguages, translationPath, translationStatus } from './lib/i18n.js';
-import { finishTranslation, menuProblems, menuPrompts, translationPrompts, translationProblems } from './lib/translate-rules.js';
+import { dataPath, dataSourcesPath, isLanguageCode, languageMenuSettings, languageName, menuLabels, menuPath, siteLanguages, sourceHash, translationPath, translationStatus } from './lib/i18n.js';
+import { dataProblems, dataPrompts, finishTranslation, menuProblems, menuPrompts, translationPrompts, translationProblems } from './lib/translate-rules.js';
 import { requestClaude, stripFence } from './lib/claude-writer.js';
 import { recordWork, withKnowledge } from './lib/knowledge.js';
 
@@ -67,12 +67,42 @@ function removeLanguage(code) {
   console.log(`\n  Removed ${code}. Its translations stay in content/translations/${code}/ but aren't built.\n`);
 }
 
+/** Shows a language to visitors again (`hidden` false), or hides it: kept, translated, in previews only. */
+function setHidden(code, hidden) {
+  const config = readJson(CONFIG);
+  const list = Array.isArray(config.languages) ? config.languages : [];
+  const at = list.findIndex((l) => (typeof l === 'string' ? l : l?.code) === code);
+  if (at === -1) fail(`The site doesn't have ${code}.`);
+  const entry = typeof list[at] === 'string' ? { code } : { ...list[at] };
+  if (hidden) entry.hidden = true;
+  else delete entry.hidden;
+  list[at] = entry;
+  config.languages = list;
+  writeConfig(config);
+  console.log(hidden ? `\n  ${code} is hidden from visitors. Its translations are kept, and previews still show it.\n` : `\n  ${code} is shown to visitors.\n`);
+}
+
+/** The language menu's settings (site.config.json → languageMenu): --menu=on|off shows the dropdown or leaves it out, --remember=on|off keeps a visitor's choice while their tab is open. */
+function setMenu() {
+  const config = readJson(CONFIG);
+  const menu = { ...languageMenuSettings(config) };
+  for (const [flag, key] of [['menu', 'show'], ['remember', 'remember']]) {
+    const value = option(flag);
+    if (value === undefined) continue;
+    if (value !== 'on' && value !== 'off') fail(`--${flag} takes on or off.`);
+    menu[key] = value === 'on';
+  }
+  config.languageMenu = menu;
+  writeConfig(config);
+  console.log(`\n  Language menu: ${menu.show ? 'shown on every page' : 'not shown'}; ${menu.remember ? 'remembers' : "doesn't remember"} a visitor's choice while their tab is open.\n`);
+}
+
 /* ------------------------------------------------------------ status */
 
 const readSource = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 
 function status(model) {
-  const report = { primary: model.languages.primary, languages: translationStatus(model, readSource), orphans: model.orphanTranslations };
+  const report = { primary: model.languages.primary, menu: languageMenuSettings(model.site), languages: translationStatus(model, readSource), orphans: model.orphanTranslations };
   const json = option('json');
   if (json) {
     const target = path.resolve(ROOT, json);
@@ -84,7 +114,8 @@ function status(model) {
   if (!report.languages.length) console.log('  No other languages. Add one with: npm run translate -- --add=fr');
   for (const language of report.languages) {
     const count = (s) => language.pages.filter((p) => p.status === s).length;
-    console.log(`\n  ${language.label} (${language.code}): ${count('translated')} translated, ${count('outdated')} outdated, ${count('missing')} missing; menu ${language.menu.translated} of ${language.menu.total} labels`);
+    const dataDone = language.data.filter((d) => d.status === 'translated').length;
+    console.log(`\n  ${language.label} (${language.code})${language.hidden ? ' [hidden from visitors]' : ''}: ${count('translated')} translated, ${count('outdated')} outdated, ${count('missing')} missing; menu ${language.menu.translated} of ${language.menu.total} labels; shared wording ${dataDone} of ${language.data.length} files`);
     for (const page of language.pages) console.log(`    ${page.status.padEnd(10)} ${page.url}  ${page.file}`);
   }
   for (const orphan of report.orphans) console.log(`\n  ! ${orphan.file} has no page to translate, so it isn't built.`);
@@ -167,6 +198,46 @@ async function translateMenu({ apiKey, models, model, language, labels }) {
   return false;
 }
 
+/** Translates one content/data file's wording into content/translations/<code>/data/<name>.json; false when it couldn't. */
+async function translateData({ apiKey, models, model, language, name }) {
+  const sourceFile = `content/data/${name}.json`;
+  const target = dataPath(language.code, name);
+  const json = readSource(sourceFile);
+  console.log(`\n  ${sourceFile} -> ${target}`);
+  const prompts = dataPrompts({ code: language.code, label: language.label, name, json, primary: model.languages.primary.code });
+  for (const modelName of models) {
+    const messages = [{ role: 'user', content: prompts.user }];
+    for (let attempt = 0; attempt < 2; attempt++) {
+      let reply;
+      try {
+        reply = await requestClaude({ apiKey, model: modelName, systemPrompt: withKnowledge(prompts.system), messages, maxTokens: 32000, effort: 'low' });
+      } catch (error) {
+        console.log(`  ! ${modelName} couldn't translate ${sourceFile}: ${error.message}`);
+        break;
+      }
+      const result = reply.stopReason === 'max_tokens' ? { problems: ['The reply was cut off.'], data: null } : dataProblems(json, reply.text);
+      if (result.data) {
+        if (dryRun) {
+          console.log(`  (dry run: ${sourceFile} passed the checks)`);
+          return true;
+        }
+        fs.mkdirSync(path.dirname(path.join(ROOT, target)), { recursive: true });
+        fs.writeFileSync(path.join(ROOT, target), `${JSON.stringify(result.data, null, 2)}\n`);
+        const sources = { ...(model.dataSources?.[language.code] ?? {}), [name]: sourceHash(json) };
+        model.dataSources = { ...model.dataSources, [language.code]: sources };
+        fs.writeFileSync(path.join(ROOT, dataSourcesPath(language.code)), `${JSON.stringify(sources, null, 2)}\n`);
+        recordWork({ command: 'translate', file: target, instruction: `Translate ${sourceFile} into ${language.label}`, summary: [`Translated the wording in ${sourceFile} into ${language.label} (${modelName})`] });
+        console.log(`  Written (${modelName}).`);
+        return true;
+      }
+      console.log(`  ! ${sourceFile} (${modelName}): ${result.problems.join(' ')}`);
+      messages.push({ role: 'assistant', content: reply.text }, { role: 'user', content: `That can't be used yet:\n- ${result.problems.join('\n- ')}\n\nReply with the whole corrected JSON.` });
+    }
+  }
+  console.log(`  x ${sourceFile} was not translated.`);
+  return false;
+}
+
 async function translate(model, code, wanted) {
   const language = model.languages.others.find((l) => l.code === code);
   if (!language) fail(`The site doesn't have ${code}. Add it first: npm run translate -- --add=${code}`);
@@ -176,7 +247,11 @@ async function translate(model, code, wanted) {
     return wanted || s === 'missing' || (s === 'outdated' && has('update'));
   });
   const labelsToDo = wanted ? [] : menuLabels(model.nav).filter((l) => typeof model.menuTranslations?.[code]?.[l] !== 'string');
-  if (!pages.length && !labelsToDo.length) return console.log(`\n  Nothing to translate into ${language.label}${has('update') ? '' : ' (add --update for outdated pages)'}.\n`);
+  // The shared wording (content/data), with every language run: missing files, and changed ones with --update.
+  const dataToDo = wanted
+    ? []
+    : translationStatus(model, readSource).find((l) => l.code === code).data.filter((d) => d.status === 'missing' || (d.status === 'outdated' && has('update')));
+  if (!pages.length && !labelsToDo.length && !dataToDo.length) return console.log(`\n  Nothing to translate into ${language.label}${has('update') ? '' : ' (add --update for outdated pages)'}.\n`);
 
   const apiKey = process.env.ANTHROPIC_API_KEY;
   if (!apiKey) fail('ANTHROPIC_API_KEY is not set.');
@@ -189,6 +264,9 @@ async function translate(model, code, wanted) {
   const failed = [];
   // The menu's wording, with every language run (not a one-page one): only the labels it lacks.
   if (labelsToDo.length && !(await translateMenu({ apiKey, models, model, language, labels: labelsToDo }))) failed.push(menuPath(code));
+  for (const item of dataToDo) {
+    if (!(await translateData({ apiKey, models, model, language, name: item.name }))) failed.push(item.file);
+  }
   for (const entry of pages) {
     const file = String(entry.sourceFile).split(path.sep).join('/');
     const target = translationPath(file, code);
@@ -217,6 +295,9 @@ async function translate(model, code, wanted) {
 
 if (option('add')) addLanguage(option('add').trim());
 else if (option('remove')) removeLanguage(option('remove').trim());
+else if (option('show')) setHidden(option('show').trim(), false);
+else if (option('hide')) setHidden(option('hide').trim(), true);
+else if (option('menu') || option('remember')) setMenu();
 else {
   const model = loadSite({ includeDrafts: true, includeFuture: true });
   if (has('status') || !positional.length) status(model);

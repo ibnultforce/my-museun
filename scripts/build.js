@@ -18,7 +18,7 @@ import { buildJsonLd } from './lib/schema.js';
 import { pageSeo, seoSettings } from './lib/seo.js';
 import { buildCss } from './lib/css.js';
 import { visibleText } from './lib/agent-index.js';
-import { localiseNav } from './lib/i18n.js';
+import { languageMenuSettings, languageSwitcher, localiseNav, mergeData, translatedUrl } from './lib/i18n.js';
 
 const argv = process.argv.slice(2);
 const args = new Set(argv);
@@ -233,15 +233,24 @@ function build() {
   const localised = new Map(
     languages.others.map((language) => {
       const own = translations.filter((t) => t.lang === language.code);
-      const urls = new Map(own.map((t) => [t.translationOf, t.url]));
       const byOriginal = new Map(own.map((t) => [t.translationOf, t]));
+      // Every page is in every language shown (lib/content.js fallbackPages), so every page's link
+      // stays in this language.
+      const urls = new Map(Object.values(collections).flat().map((e) => [e.url, translatedUrl(e.url, language.code)]));
       const listsHere = Object.fromEntries(
-        Object.entries(collections).map(([name, entries]) => [name, entries.map((e) => pick(byOriginal.get(e.url) ?? e))]),
+        Object.entries(collections).map(([name, entries]) => [name, entries.map((e) => ({ ...pick(byOriginal.get(e.url) ?? e), url: urls.get(e.url) }))]),
       );
       const named = Object.fromEntries(Object.entries(pageUrls).map(([k, v]) => [k, v && urls.has(v) ? urls.get(v) : v]));
-      return [language.code, { nav: localiseNav(nav, urls, model.menuTranslations?.[language.code]), lists: listsHere, pageUrls: named, urls }];
+      // The shared wording (content/data) in this language where it's translated.
+      const dataHere = Object.fromEntries(Object.entries(data).map(([name, value]) => [name, mergeData(value, model.dataTranslations?.[language.code]?.[name])]));
+      return [language.code, { nav: localiseNav(nav, urls, model.menuTranslations?.[language.code]), lists: listsHere, pageUrls: named, urls, data: dataHere }];
     }),
   );
+
+  // The language dropdown's links: on every page of a multilingual site (lib/i18n.js).
+  const switcherLinks = languageSwitcher(languages);
+  // Whether the dropdown is shown at all, and whether it remembers a visitor's choice (site.config.json → languageMenu).
+  const languageMenu = languageMenuSettings(site);
 
   // GitHub Pages serves 404.html for any address the site doesn't have. A site may write its own
   // page at /404.html; otherwise this one is built, from templates/partials/not-found.html. It's
@@ -271,9 +280,12 @@ function build() {
     };
     // Title, description, canonical, robots and social tags, with the site's defaults (lib/seo.js).
     page.seo = pageSeo(page, site);
-    page.lang = entry.lang || languages.primary.code;
+    // A page not translated yet shows its own words: its lang is theirs.
+    page.lang = entry.contentLang || entry.lang || languages.primary.code;
     page.locale = entry.locale || site.locale;
-    const here = localised.get(page.lang);
+    page.languageLinks = entry.notFound || !languageMenu.show ? null : switcherLinks(entry);
+    page.languageRemember = languageMenu.remember;
+    const here = localised.get(entry.lang);
     const pageNav = here?.nav ?? nav;
     const pageLists = here?.lists ?? lists;
     if (here && page.parentUrl && here.urls.has(page.parentUrl)) page.parentUrl = here.urls.get(page.parentUrl);
@@ -295,7 +307,7 @@ function build() {
     // Content bodies may use template syntax, so shared values stay in one place.
     const context = {
       site,
-      data,
+      data: here?.data ?? data,
       nav: { ...pageNav, header: { ...pageNav.header, items: markActive(pageNav.header.items, entry.url) } },
       page,
       collections: pageLists,
@@ -463,7 +475,7 @@ function build() {
   }, {});
 
   console.log(`\n  ${site.name} — build complete in ${Date.now() - started}ms`);
-  if (translations.length) console.log(`  ${translations.length} translated page${translations.length === 1 ? '' : 's'} (${languages.others.map((l) => l.code).join(', ')})`);
+  if (languages.multilingual) console.log(`  ${translations.length} translated page${translations.length === 1 ? '' : 's'} (${languages.others.map((l) => l.code).join(', ')}), ${model.fallbacks.length} shown in their own words until translated`);
   console.log(`  ${written.length} pages, ${assetCount + staticCount} static files, ${(css.bytes / 1024).toFixed(1)}kB CSS -> ${path.relative(ROOT, outDir).split(path.sep).join('/')}/\n`);
   for (const [name, count] of Object.entries(byCollection).sort()) {
     console.log(`    ${String(count).padStart(3)}  ${name}`);

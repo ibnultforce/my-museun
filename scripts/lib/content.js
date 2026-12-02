@@ -17,7 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter, renderMarkdown, excerpt, readingTime } from './markdown.js';
-import { LOCKED_FIELDS, TRANSLATIONS_DIR, alternatesByUrl, menuPath, siteLanguages, translatedUrl } from './i18n.js';
+import { LOCKED_FIELDS, TRANSLATIONS_DIR, UNTRANSLATED_DATA, alternatesByUrl, dataPath, dataSourcesPath, menuPath, siteLanguages, translatedUrl } from './i18n.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -406,11 +406,13 @@ export function loadSite({ includeDrafts = false, includeFuture = false, overrid
   // Multilingual sites (lib/i18n.js): every page is in the site's own language, and its
   // translations (content/translations/<code>/…) are pages of their own at /<code>/…, kept out of
   // the collections so listings and menus stay in one language.
-  const languages = siteLanguages(site);
+  // A hidden language (site.config.json → languages[].hidden) is built only for previews.
+  const languages = siteLanguages(site, { includeHidden: includeDrafts });
   for (const entry of Object.values(collections).flat()) entry.lang = languages.primary.code;
   const { translations, orphanTranslations } = loadTranslations({ site, collections, languages, includeDrafts, overrides });
+  const fallbacks = fallbackPages({ site, collections, languages, translations });
 
-  const all = [...Object.values(collections).flat(), ...translations];
+  const all = [...Object.values(collections).flat(), ...translations, ...fallbacks];
   const alternates = alternatesByUrl(all, languages);
   for (const entry of all) entry.alternates = alternates.get(entry.url) ?? null;
   const byUrl = new Map(all.map((entry) => [entry.url, entry]));
@@ -420,7 +422,77 @@ export function loadSite({ includeDrafts = false, includeFuture = false, overrid
   // tree replaced them): those links are left out and listed in nav.missing, never built broken.
   const nav = pruneNavigation(buildNavigation(data.navigation || { header: { items: [] } }, collections, site), pageExists);
 
-  return { site, data, collections, nav, all, byUrl, pageExists, languages, translations, orphanTranslations, menuTranslations: loadMenuTranslations(languages, overrides) };
+  return {
+    site, data, collections, nav, all, byUrl, pageExists, languages, translations, fallbacks, orphanTranslations,
+    menuTranslations: loadMenuTranslations(languages, overrides),
+    ...loadDataTranslations(languages, data, overrides),
+  };
+}
+
+/**
+ * Every page of the site in every language it shows, until it's translated: a page without a
+ * translation in a language is built there too, with its own words (`contentLang`, the site's
+ * language) inside that language's menus, wording and links, so a visitor who picked a language
+ * stays in it and every language is in the dropdown from the moment it's added. These pages point
+ * search engines at the page itself (canonical) and ask not to be listed (noindex): they aren't in
+ * the sitemap, the search index or hreflang.
+ */
+function fallbackPages({ site, collections, languages, translations }) {
+  const out = [];
+  if (!languages.multilingual) return out;
+  const done = new Set(translations.map((t) => `${t.lang}|${t.translationOf}`));
+  for (const language of languages.others) {
+    for (const source of Object.values(collections).flat()) {
+      if (source.url === '/404.html' || done.has(`${language.code}|${source.url}`)) continue;
+      const url = translatedUrl(source.url, language.code);
+      out.push({
+        ...source,
+        url,
+        absoluteUrl: `${site.url.replace(/\/$/, '')}${url}`,
+        lang: language.code,
+        locale: language.locale,
+        contentLang: source.lang,
+        translationOf: source.url,
+        fallback: true,
+        noindex: true,
+        canonical: source.absoluteUrl,
+        previous: null,
+        next: null,
+      });
+    }
+  }
+  return out;
+}
+
+/**
+ * Each language's version of the shared wording in content/data (content/translations/<code>/data/
+ * <name>.json, merged over the file by lib/i18n.js's mergeData when a page in that language is
+ * built), and the hash of each file it was made from (_sources.json), for "changed since".
+ */
+function loadDataTranslations(languages, data, overrides) {
+  const dataTranslations = {};
+  const dataSources = {};
+  const read = (rel) => {
+    try {
+      const file = path.join(ROOT, rel);
+      if (!fs.existsSync(file) && !overrides?.has(rel)) return null;
+      const parsed = JSON.parse(readText(file, overrides));
+      return parsed && typeof parsed === 'object' ? parsed : null;
+    } catch {
+      return null;
+    }
+  };
+  for (const language of languages.others) {
+    dataTranslations[language.code] = {};
+    for (const name of Object.keys(data)) {
+      if (UNTRANSLATED_DATA.has(name)) continue;
+      const own = read(dataPath(language.code, name));
+      if (own) dataTranslations[language.code][name] = own;
+    }
+    const sources = read(dataSourcesPath(language.code));
+    dataSources[language.code] = sources && !Array.isArray(sources) ? sources : {};
+  }
+  return { dataTranslations, dataSources };
 }
 
 /** Each language's menu wording (content/translations/<code>/menu.json): only string values; an unreadable file counts as none. */
