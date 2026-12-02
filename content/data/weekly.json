@@ -1,0 +1,45 @@
+{
+  "_comment": "Regular events that happen every week, on What's on. day is written as it reads on the page, such as Tuesdays.",
+  "items": [
+    {
+      "day": "Tuesdays",
+      "time": "11am",
+      "title": "Highlights tour",
+      "text": "Forty-five minutes round the best stories in the building, with one of our volunteer guides.",
+      "price": "Included in admission",
+      "sample": true
+    },
+    {
+      "day": "Wednesdays",
+      "time": "10:30am",
+      "title": "Little explorers",
+      "text": "Songs, stories and a basket of things to touch, for under-fives and their grown-ups.",
+      "price": "£2 a child",
+      "sample": true
+    },
+    {
+      "day": "Thursdays",
+      "time": "1pm",
+      "title": "Object of the week",
+      "text": "Twenty minutes on one thing from the collection, in front of it, with whoever knows it best.",
+      "price": "Free",
+      "sample": true
+    },
+    {
+      "day": "Saturdays",
+      "time": "11am–3pm",
+      "title": "Handling table",
+      "text": "Hold real objects from the handling collection, with a volunteer to tell you about them.",
+      "price": "Free",
+      "sample": true
+    },
+    {
+      "day": "Sundays",
+      "time": "2pm–4pm",
+      "title": "Drawing in the galleries",
+      "text": "Bring a pencil and sit with the paintings. We lend stools, boards and paper.",
+      "price": "Free",
+      "sample": true
+    }
+  ]
+}

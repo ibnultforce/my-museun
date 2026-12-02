@@ -15,3 +15,10 @@ A path without an extension (`- thank-you`) is the page `thank-you.html`, a path
 - terms.html
 - 404.html
 - blog/index.html
+- exhibitions.html
+- whats-on.html
+- collection.html
+- learning.html
+- support.html
+- visit.html
+- small-hours.html

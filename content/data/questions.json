@@ -1,0 +1,35 @@
+{
+  "_comment": "Questions visitors often ask, with short answers, on the Visit page.",
+  "items": [
+    {
+      "question": "Do I need to book?",
+      "answer": "No, just come in. If you’re bringing a group, please call us first so we can make sure there’s room.",
+      "sample": true
+    },
+    {
+      "question": "Can I take photographs?",
+      "answer": "Yes, without flash and for your own use. A few objects on loan are marked with a no-camera sign.",
+      "sample": true
+    },
+    {
+      "question": "Is there a café?",
+      "answer": "Yes, on the ground floor, serving lunches, cakes and coffee until half an hour before we close. You don’t need a ticket to use it.",
+      "sample": true
+    },
+    {
+      "question": "Where can I leave my bag?",
+      "answer": "In the free lockers and cloakroom on the lower ground. Large bags and rucksacks can’t go into the galleries.",
+      "sample": true
+    },
+    {
+      "question": "Can I bring a pushchair?",
+      "answer": "Of course. Every gallery is step-free and there’s baby changing on the ground floor.",
+      "sample": true
+    },
+    {
+      "question": "When is last entry?",
+      "answer": "Half an hour before closing. The galleries start to close ten minutes before the building does.",
+      "sample": true
+    }
+  ]
+}

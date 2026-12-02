@@ -1,0 +1,33 @@
+{
+  "_comment": "The building floor by floor, top floor first, drawn as the front of the building on the Visit page. level is the short sign by the lift (2, 1, G, LG).",
+  "items": [
+    {
+      "level": "2",
+      "name": "Second floor",
+      "rooms": "Gallery 6: The Town, 1800 to now · Learning studio · Lecture room",
+      "facilities": "Lift · Toilets",
+      "sample": true
+    },
+    {
+      "level": "1",
+      "name": "First floor",
+      "rooms": "Gallery 3: Small Hours · The Long Gallery: paintings · Gallery 5: Foreshore, natural history",
+      "facilities": "Lift · Seats in every gallery",
+      "sample": true
+    },
+    {
+      "level": "G",
+      "name": "Ground floor",
+      "rooms": "Front desk and shop · Gallery 1: Under the Floorboards · Gallery 2: Paper Birds · Café",
+      "facilities": "Step-free entrance · Toilets · Baby changing",
+      "sample": true
+    },
+    {
+      "level": "LG",
+      "name": "Lower ground",
+      "rooms": "Cloakroom and lockers · Lunch room for school groups",
+      "facilities": "Lift · Accessible toilet with changing bench",
+      "sample": true
+    }
+  ]
+}

@@ -23,7 +23,7 @@
    Pages use them as font-sans (the default) and bg-brand, text-brand… */
 @theme {
   --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --color-brand: #0f766e;
+  --color-brand: #25408f;
 }
 
 @layer base {

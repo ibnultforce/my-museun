@@ -1,0 +1,53 @@
+{
+  "_comment": "Membership (Friends) levels on Support us; the first is also shown on the homepage. People join by phone, email or at the front desk. benefits is a short list for each level.",
+  "items": [
+    {
+      "name": "Friend",
+      "price": "£36",
+      "period": "a year",
+      "who": "For one person",
+      "benefits": [
+        "Free entry, as often as you like",
+        "Previews of every new exhibition",
+        "10% off in the café and shop"
+      ],
+      "sample": true
+    },
+    {
+      "name": "Joint Friends",
+      "price": "£54",
+      "period": "a year",
+      "who": "For two people at the same address",
+      "benefits": [
+        "Everything a Friend has, for both of you",
+        "A guest pass for every exhibition",
+        "The Friends’ newsletter, four times a year"
+      ],
+      "sample": true
+    },
+    {
+      "name": "Family Friends",
+      "price": "£60",
+      "period": "a year",
+      "who": "For two adults and their children under 18",
+      "benefits": [
+        "Free entry for the whole family",
+        "A free place at one holiday workshop a year",
+        "A birthday card from the museum for each child"
+      ],
+      "sample": true
+    },
+    {
+      "name": "Patron",
+      "price": "£250",
+      "period": "a year",
+      "who": "For people who want to do more",
+      "benefits": [
+        "Everything Joint Friends have",
+        "Behind-the-scenes tours of the stores",
+        "Your name on the Patrons’ board in the hall"
+      ],
+      "sample": true
+    }
+  ]
+}

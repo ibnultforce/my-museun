@@ -13,8 +13,8 @@
     "logoText": "My museun",
     "logo": "",
     "logoDark": "",
-    "logoMark": "/assets/img/logo-mark.svg",
-    "favicon": "",
+    "logoMark": "/assets/img/brand/mark.svg",
+    "favicon": "/assets/img/brand/mark.svg",
     "defaultOgImage": "/assets/img/og-default.svg"
   },
   "contact": {
@@ -110,5 +110,17 @@
       "0001-contact-phone-address-hours",
       "0002-footer-sitemap-link"
     ]
-  }
+  },
+  "agent": {
+    "endpoint": "http://localhost:4000/api/agent",
+    "key": "rM3sZaPJCnUi_pN407FRyqFf",
+    "name": "Site helper",
+    "greeting": "Hi! Can I help you find something?"
+  },
+  "languages": [
+    {
+      "code": "bn",
+      "label": "বাংলা"
+    }
+  ]
 }

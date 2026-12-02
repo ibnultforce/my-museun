@@ -1,0 +1,45 @@
+{
+  "_comment": "What people get in touch about, on the Contact page. Each one opens an email to the museum with subject as its subject line.",
+  "items": [
+    {
+      "title": "Visiting",
+      "text": "Opening times, tickets, access and anything else about your visit.",
+      "subject": "Visiting the museum"
+    },
+    {
+      "title": "School and group visits",
+      "text": "Booking a school session, a guided tour or a group visit.",
+      "subject": "School or group visit"
+    },
+    {
+      "title": "Collections and research",
+      "text": "Identifying an object, visiting the stores or using our photographs.",
+      "subject": "Collections enquiry"
+    },
+    {
+      "title": "Offering an object",
+      "text": "Something you think belongs in the collection? Tell us about it first.",
+      "subject": "Offering an object"
+    },
+    {
+      "title": "Friends and giving",
+      "text": "Joining the Friends, making a donation or a gift in your will.",
+      "subject": "Friends and giving"
+    },
+    {
+      "title": "Volunteering",
+      "text": "Joining the volunteer team, or asking what’s involved.",
+      "subject": "Volunteering"
+    },
+    {
+      "title": "Hiring a space",
+      "text": "Receptions, meetings, parties and filming.",
+      "subject": "Hiring a space"
+    },
+    {
+      "title": "Press",
+      "text": "Images, interviews and filming requests from journalists.",
+      "subject": "Press enquiry"
+    }
+  ]
+}

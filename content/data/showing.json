@@ -1,0 +1,44 @@
+{
+  "_comment": "The exhibitions open now. They hang as banners at the top of the homepage (the first is the biggest) and lead the Exhibitions page; the Small Hours page reads the first one's title, dates and picture. Keep titles short: they're set on the banner. link is the exhibition's own page if it has one (leave it empty and the banner leads to its place on the Exhibitions page, named by slug).",
+  "items": [
+    {
+      "title": "Small Hours",
+      "subtitle": "The town after dark, from gaslight to night bus",
+      "dates": "Until 1 March",
+      "place": "Gallery 3, first floor",
+      "price": "Included in admission",
+      "summary": "Bakers, nurses, lamplighters, mail sorters and stargazers: the people who worked and played while the town slept, told through two hundred objects, photographs and recorded voices.",
+      "link": "/small-hours.html",
+      "slug": "small-hours",
+      "image": "/assets/img/kit/portico/small-hours.webp",
+      "imageAlt": "A gas street lamp glowing at dusk on a wet cobbled street, lit windows behind",
+      "sample": true
+    },
+    {
+      "title": "Paper Birds",
+      "subtitle": "Prints from the collection",
+      "dates": "Until 22 February",
+      "place": "Gallery 2, ground floor",
+      "price": "Included in admission",
+      "summary": "Wrens, herons, kingfishers and a very cross owl: a flock of hand-coloured engravings and woodcuts, shown together for the first time and lit low to protect their colours.",
+      "link": "",
+      "slug": "paper-birds",
+      "image": "/assets/img/kit/portico/paper-birds.webp",
+      "imageAlt": "A hand-coloured antique engraving of a kingfisher on a branch, on aged cream paper",
+      "sample": true
+    },
+    {
+      "title": "Under the Floorboards",
+      "subtitle": "Finds from the old mill dig",
+      "dates": "Until 31 May",
+      "place": "Gallery 1, ground floor",
+      "price": "Included in admission",
+      "summary": "Clay pipes, a child’s leather shoe, a love letter and a Georgian penny: what the archaeologists found when the old mill was turned into homes, and what it tells us about the people who worked there.",
+      "link": "",
+      "slug": "floorboards",
+      "image": "/assets/img/kit/portico/floorboards.webp",
+      "imageAlt": "Clay pipe fragments, an old leather shoe and coins laid out on a tray of soil in an archaeology store",
+      "sample": true
+    }
+  ]
+}

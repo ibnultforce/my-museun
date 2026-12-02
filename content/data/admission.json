@@ -1,0 +1,36 @@
+{
+  "_comment": "Admission prices on the Visit page, one row per kind of visitor. Tickets are bought at the front desk; note is the line under the prices.",
+  "note": "Pay at the front desk when you arrive, by card or cash. Your ticket lets you come back free for twelve months.",
+  "items": [
+    {
+      "who": "Adults",
+      "price": "£8",
+      "sample": true
+    },
+    {
+      "who": "Over 65s, students and jobseekers",
+      "price": "£6",
+      "sample": true
+    },
+    {
+      "who": "Under 16s",
+      "price": "Free",
+      "sample": true
+    },
+    {
+      "who": "Carers and companions",
+      "price": "Free",
+      "sample": true
+    },
+    {
+      "who": "Friends of the museum",
+      "price": "Free",
+      "sample": true
+    },
+    {
+      "who": "Groups of ten or more",
+      "price": "£6 each",
+      "sample": true
+    }
+  ]
+}

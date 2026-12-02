@@ -1,0 +1,41 @@
+{
+  "_comment": "The museum's history, oldest first, on the About page. year is shown large beside each moment.",
+  "items": [
+    {
+      "year": "1862",
+      "title": "The market hall opens",
+      "text": "Farmers trade grain under the new glass roof on the square, and the town has its finest building.",
+      "sample": true
+    },
+    {
+      "year": "1886",
+      "title": "A museum moves in",
+      "text": "The town’s natural history society carries its cabinets of fossils, birds and coins into two empty offices off the trading floor.",
+      "sample": true
+    },
+    {
+      "year": "1923",
+      "title": "The first paintings",
+      "text": "A mill owner leaves the town his pictures, and the Long Gallery is built to hang them.",
+      "sample": true
+    },
+    {
+      "year": "1974",
+      "title": "The mill closes",
+      "text": "Families who worked there give us their tools, photographs and memories, and the social history collection is born.",
+      "sample": true
+    },
+    {
+      "year": "2019",
+      "title": "The Mill Lane hoard",
+      "text": "Builders find a pot of Roman coins under a kitchen floor, and the town raises the money to keep it here.",
+      "sample": true
+    },
+    {
+      "year": "2024",
+      "title": "A building for everyone",
+      "text": "The roof is mended, a lift reaches every floor and the galleries reopen with a step-free entrance.",
+      "sample": true
+    }
+  ]
+}

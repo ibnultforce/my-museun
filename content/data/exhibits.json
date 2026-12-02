@@ -1,0 +1,33 @@
+{
+  "_comment": "Objects to look out for in the exhibition, on the Small Hours page, each with its gallery label. number is the object's catalogue (accession) number.",
+  "items": [
+    {
+      "title": "Lamplighter’s lantern",
+      "maker": "Carried on the town’s lamp rounds",
+      "date": "About 1890",
+      "medium": "Brass, tin and glass",
+      "number": "WM.1971.88",
+      "story": "Lamplighters carried a flame from lamp to lamp in a lantern like this one. Its owner scratched the number of his round into the base.",
+      "slug": "lantern",
+      "image": "/assets/img/kit/portico/lantern.webp",
+      "imageAlt": "A dented brass lantern with a glass window and a wire handle, lit from the side against a dark background",
+      "width": "960",
+      "height": "1200",
+      "sample": true
+    },
+    {
+      "title": "The night shift, the mill",
+      "maker": "Photographed by a mill hand",
+      "date": "1952",
+      "medium": "Gelatin silver print",
+      "number": "WM.1998.412",
+      "story": "Taken with a camera borrowed for the week, this is one of only a handful of photographs of the mill at night. The photographer’s daughter gave us the whole album.",
+      "slug": "night-shift",
+      "image": "/assets/img/kit/portico/night-shift.webp",
+      "imageAlt": "Black-and-white photograph of mill workers in overalls tending machines under hanging lamps at night",
+      "width": "1600",
+      "height": "1100",
+      "sample": true
+    }
+  ]
+}

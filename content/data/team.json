@@ -1,0 +1,41 @@
+{
+  "_comment": "The people who run the museum, on the About page. initials show in place of a photo.",
+  "items": [
+    {
+      "name": "Ruth Okafor",
+      "role": "Director",
+      "initials": "RO",
+      "sample": true
+    },
+    {
+      "name": "Tomás Reyes",
+      "role": "Curator of art",
+      "initials": "TR",
+      "sample": true
+    },
+    {
+      "name": "Priya Raman",
+      "role": "Curator of social history",
+      "initials": "PR",
+      "sample": true
+    },
+    {
+      "name": "Gareth Lloyd",
+      "role": "Collections manager",
+      "initials": "GL",
+      "sample": true
+    },
+    {
+      "name": "Amy Chen",
+      "role": "Learning manager",
+      "initials": "AC",
+      "sample": true
+    },
+    {
+      "name": "Sam Whitlock",
+      "role": "Visitor services manager",
+      "initials": "SW",
+      "sample": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "_comment": "What the museum believes, on the About page: three short principles.",
+  "items": [
+    {
+      "title": "Open to everyone",
+      "text": "This building belongs to the whole town. We want every visitor, whatever their age, background or budget, to feel it’s theirs.",
+      "sample": true
+    },
+    {
+      "title": "Real things, honestly told",
+      "text": "We collect real objects and tell their stories truthfully, the uncomfortable parts included, and we say so when we don’t know.",
+      "sample": true
+    },
+    {
+      "title": "Made with the town",
+      "text": "Many of our exhibitions start with what people bring through the door, and the town helps decide what we collect next.",
+      "sample": true
+    }
+  ]
+}

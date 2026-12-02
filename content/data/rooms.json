@@ -1,0 +1,29 @@
+{
+  "_comment": "The rooms of the exhibition on the Small Hours page, in the order you walk through them. time is shown beside each room.",
+  "items": [
+    {
+      "time": "Dusk",
+      "title": "Lighting up",
+      "text": "The lamplighter’s round, the shops putting up their shutters and the first trams home. Gas lamps, a lamplighter’s diary and a shop bell you can ring.",
+      "sample": true
+    },
+    {
+      "time": "Midnight",
+      "title": "The night shift",
+      "text": "Mills, bakeries, the hospital and the telephone exchange. Photographs taken by a mill hand with a borrowed camera, and the clocking-in machine from the bakery.",
+      "sample": true
+    },
+    {
+      "time": "Two in the morning",
+      "title": "After hours",
+      "text": "Dance halls, cinemas, late cafés and the walk home. A ballroom dress, a cinema usherette’s torch, and a jukebox that still plays.",
+      "sample": true
+    },
+    {
+      "time": "Before dawn",
+      "title": "Dark skies",
+      "text": "The stargazers, poachers and early fishermen who knew the night best. A brass telescope, a star chart drawn by hand, and a recording of the dawn chorus on the marsh.",
+      "sample": true
+    }
+  ]
+}

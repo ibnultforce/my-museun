@@ -1,0 +1,33 @@
+{
+  "_comment": "Things for children and their grown-ups to do together, on the Learning page. when says how often it happens.",
+  "items": [
+    {
+      "title": "Little explorers",
+      "when": "Wednesdays, 10:30am",
+      "text": "Songs, stories and a basket of things to touch, for under-fives and their grown-ups.",
+      "price": "£2 a child",
+      "sample": true
+    },
+    {
+      "title": "Holiday workshops",
+      "when": "Every school holiday",
+      "text": "Print, model, dig and draw: a different hands-on workshop every day, for ages five to twelve.",
+      "price": "£3 a child",
+      "sample": true
+    },
+    {
+      "title": "Gallery trails",
+      "when": "Any day",
+      "text": "Pick up a trail at the front desk and hunt for the animals hiding in the paintings.",
+      "price": "Free",
+      "sample": true
+    },
+    {
+      "title": "Birthday parties",
+      "when": "Saturday afternoons",
+      "text": "A private handling session and a messy craft in the learning studio, then cake in the hall.",
+      "price": "From £120",
+      "sample": true
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "_comment": "The collection in numbers, at the top of the Collection page. value is the number, label what it counts.",
+  "items": [
+    {
+      "value": "71,000",
+      "label": "objects in the collection",
+      "sample": true
+    },
+    {
+      "value": "1,300",
+      "label": "on display at any time",
+      "sample": true
+    },
+    {
+      "value": "140",
+      "label": "years of collecting",
+      "sample": true
+    }
+  ]
+}

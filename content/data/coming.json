@@ -1,0 +1,35 @@
+{
+  "_comment": "Exhibitions that haven't opened yet, on the Exhibitions page. day and month are the opening date, shown large.",
+  "items": [
+    {
+      "title": "Mending",
+      "subtitle": "Repair, thrift and making do",
+      "day": "14",
+      "month": "March",
+      "place": "Gallery 3, first floor",
+      "price": "Included in admission",
+      "summary": "Darned socks, riveted plates, a pram rebuilt three times: two hundred years of fixing things in the town, with a repair café in the hall every Saturday.",
+      "sample": true
+    },
+    {
+      "title": "Wild Edges",
+      "subtitle": "Painting the estuary, 1900 to 1960",
+      "day": "6",
+      "month": "June",
+      "place": "The Long Gallery, first floor",
+      "price": "£4, Friends free",
+      "summary": "Mudflats, wading birds and big skies: forty paintings by the artists who set up their easels on the sea wall, many lent from private homes.",
+      "sample": true
+    },
+    {
+      "title": "Twelve Objects",
+      "subtitle": "Chosen by the people of the town",
+      "day": "19",
+      "month": "September",
+      "place": "Gallery 1, ground floor",
+      "price": "Included in admission",
+      "summary": "We asked the town which twelve things from our stores deserve to be seen. Thousands of you voted; here are the winners, with the stories you told us about them.",
+      "sample": true
+    }
+  ]
+}

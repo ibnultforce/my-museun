@@ -1,0 +1,35 @@
+{
+  "_comment": "The museum's collecting areas, on the Collection page. count is how many things each holds.",
+  "items": [
+    {
+      "name": "Fine art",
+      "count": "2,400 works",
+      "text": "Paintings, drawings and prints, from eighteenth-century portraits to the artists working in the town today.",
+      "sample": true
+    },
+    {
+      "name": "Archaeology",
+      "count": "18,000 finds",
+      "text": "Flint tools from the fields, Roman pottery from the river and everything the town’s own digs have turned up, the mill hoard included.",
+      "sample": true
+    },
+    {
+      "name": "Natural history",
+      "count": "11,000 specimens",
+      "text": "Fossils from the foreshore, the birds and insects of the estuary, and the pressed flowers of a Victorian vicar who walked every lane.",
+      "sample": true
+    },
+    {
+      "name": "Social history",
+      "count": "9,500 objects",
+      "text": "Home and working life: shop signs, school slates, wedding dresses, wartime ration books and a bus ticket from last spring.",
+      "sample": true
+    },
+    {
+      "name": "Archives and photographs",
+      "count": "30,000 items",
+      "text": "Maps, letters, diaries, posters and more than a century of photographs of the town and the people in it.",
+      "sample": true
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "_comment": "Taught sessions for schools on the Learning page. Schools book them by phone or email.",
+  "items": [
+    {
+      "title": "Romans by the river",
+      "ages": "Ages 7 to 11",
+      "subject": "History",
+      "length": "2 hours",
+      "size": "Up to 32 pupils",
+      "price": "£4 a pupil",
+      "text": "Handle Roman pottery and coins found in the river, then dig a sandpit trench and record what you find like real archaeologists.",
+      "sample": true
+    },
+    {
+      "title": "A day in 1880",
+      "ages": "Ages 5 to 11",
+      "subject": "History",
+      "length": "1½ hours",
+      "size": "Up to 32 pupils",
+      "price": "£4 a pupil",
+      "text": "Dress as a grain merchant or a mill hand and spend a morning in the Victorian town, with real objects and a working weighing scale.",
+      "sample": true
+    },
+    {
+      "title": "Fossil hunters",
+      "ages": "Ages 5 to 9",
+      "subject": "Science",
+      "length": "1½ hours",
+      "size": "Up to 32 pupils",
+      "price": "£3.50 a pupil",
+      "text": "Sort fossils from the foreshore, make a cast of an ammonite and find out how a living thing turns to stone.",
+      "sample": true
+    },
+    {
+      "title": "Looking at pictures",
+      "ages": "Ages 11 to 18",
+      "subject": "Art and design",
+      "length": "2 hours",
+      "size": "Up to 30 students",
+      "price": "£4 a student",
+      "text": "Slow looking and sketching in the Long Gallery with a working artist, for portfolios and exam projects.",
+      "sample": true
+    }
+  ]
+}

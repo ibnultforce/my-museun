@@ -1,0 +1,80 @@
+{
+  "_comment": "Highlights from the collection. The homepage hangs them on the coloured wall with their gallery labels, and the Collection page tells their stories. number is the object's catalogue (accession) number; where says which gallery it's in. width and height are the picture's size in pixels.",
+  "items": [
+    {
+      "title": "Woman in a Blue Shawl",
+      "maker": "Unknown painter",
+      "date": "About 1840",
+      "medium": "Oil on canvas",
+      "number": "WM.1923.14",
+      "where": "The Long Gallery",
+      "story": "Bought at a house sale for six shillings. We still don’t know who she was: visitors have written to us with three different names, and a fourth is on the back of the canvas.",
+      "slug": "portrait",
+      "image": "/assets/img/kit/portico/portrait.webp",
+      "imageAlt": "Oil portrait of a young woman in a blue shawl against a dark brown background",
+      "width": "960",
+      "height": "1200",
+      "sample": true
+    },
+    {
+      "title": "Harvest jug",
+      "maker": "Made in the town’s potteries",
+      "date": "1791",
+      "medium": "Earthenware with slip decoration",
+      "number": "WM.1956.203",
+      "where": "Gallery 6",
+      "story": "Made for a farmer’s harvest supper and painted with a verse about ale. It has survived two house moves, a flood and, according to the family, a wedding.",
+      "slug": "jug",
+      "image": "/assets/img/kit/portico/jug.webp",
+      "imageAlt": "A large cream and brown slipware jug with a painted verse and flowers",
+      "width": "960",
+      "height": "1200",
+      "sample": true
+    },
+    {
+      "title": "Ammonite",
+      "maker": "Found on the foreshore",
+      "date": "About 190 million years old",
+      "medium": "Fossil in limestone",
+      "number": "WM.1898.7",
+      "where": "Gallery 5",
+      "story": "Split open by a schoolboy with a hammer and given to the museum the same afternoon. It is still the fossil children ask about first.",
+      "slug": "ammonite",
+      "image": "/assets/img/kit/portico/ammonite.webp",
+      "imageAlt": "A large spiral ammonite fossil set in a grey limestone block",
+      "width": "1000",
+      "height": "1000",
+      "sample": true
+    },
+    {
+      "title": "The Mill Lane hoard",
+      "maker": "Buried by an unknown owner",
+      "date": "About AD 270",
+      "medium": "Bronze and silver coins",
+      "number": "WM.2019.1",
+      "where": "Gallery 1",
+      "story": "Found by builders under a kitchen floor, in a pot no bigger than a teacup. The town raised the money to keep it here in eleven weeks.",
+      "slug": "hoard",
+      "image": "/assets/img/kit/portico/hoard.webp",
+      "imageAlt": "A spill of small worn Roman bronze and silver coins beside a broken clay pot",
+      "width": "1200",
+      "height": "900",
+      "sample": true
+    },
+    {
+      "title": "Sampler",
+      "maker": "Stitched by a girl of twelve",
+      "date": "1823",
+      "medium": "Silk on linen",
+      "number": "WM.1961.40",
+      "where": "Gallery 6",
+      "story": "Birds, a strawberry border and a house with too many windows. She stitched her name in one corner and, by the look of it, unpicked her age.",
+      "slug": "sampler",
+      "image": "/assets/img/kit/portico/sampler.webp",
+      "imageAlt": "An embroidered linen sampler with birds, trees, a house and a strawberry border in faded silks",
+      "width": "1000",
+      "height": "1000",
+      "sample": true
+    }
+  ]
+}

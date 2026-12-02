@@ -1,0 +1,29 @@
+{
+  "_comment": "Rooms people can hire, on Support us. capacity is how many people each holds.",
+  "items": [
+    {
+      "name": "The hall",
+      "capacity": "150 standing, 90 seated",
+      "text": "Receptions, dinners and talks under the glass roof of the old trading floor.",
+      "sample": true
+    },
+    {
+      "name": "The Long Gallery",
+      "capacity": "80 standing",
+      "text": "Evening drinks among the paintings, once the galleries have closed.",
+      "sample": true
+    },
+    {
+      "name": "Lecture room",
+      "capacity": "40 seated",
+      "text": "Meetings, training days and talks, with a screen and sound system.",
+      "sample": true
+    },
+    {
+      "name": "Learning studio",
+      "capacity": "30 seated",
+      "text": "Workshops and children’s parties, with sinks and room to make a mess.",
+      "sample": true
+    }
+  ]
+}

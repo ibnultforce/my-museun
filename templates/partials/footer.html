@@ -1,92 +1,73 @@
-<footer data-theme="{{ nav.appearance.footer.theme }}" data-tone="{{ nav.appearance.footer.tone }}" data-layout="{{ nav.appearance.footer.layout }}"
-        class="site-footer group/footer relative isolate overflow-hidden bg-zinc-950 pb-10 pt-20 text-sm text-zinc-400 data-[layout=minimal]:pt-10
-               data-[theme=brand]:bg-brand data-[theme=brand]:text-white/75
-               data-[theme=light]:border-t data-[theme=light]:border-zinc-200 data-[theme=light]:bg-zinc-50 data-[theme=light]:text-zinc-500">
-  <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-px bg-linear-to-r from-transparent via-brand/70 to-transparent group-data-[theme=brand]/footer:via-white/40"></div>
-  <div aria-hidden="true" class="pointer-events-none absolute -left-24 -top-40 -z-10 size-96 rounded-full bg-brand/20 blur-3xl group-data-[theme=brand]/footer:bg-white/10 group-data-[tone=light]/footer:bg-brand/10"></div>
-  <div class="mx-auto w-full max-w-7xl px-5 sm:px-8">
-    {{# if nav.appearance.footer.cta }}
-    <div class="mb-16 flex flex-col gap-6 rounded-3xl bg-linear-to-br from-brand/25 via-white/5 to-white/5 p-8 ring-1 ring-white/10 sm:p-10 md:flex-row md:items-center md:justify-between
-                group-data-[theme=brand]/footer:bg-white/10 group-data-[theme=brand]/footer:ring-white/20
-                group-data-[tone=light]/footer:bg-white group-data-[tone=light]/footer:ring-zinc-200
-                group-data-[layout=centered]/footer:items-center group-data-[layout=centered]/footer:text-center md:group-data-[layout=centered]/footer:flex-col">
-      <div class="max-w-2xl">
-        {{# if nav.appearance.footer.cta.title }}<h2 class="text-2xl font-semibold tracking-tight text-white sm:text-3xl group-data-[tone=light]/footer:text-zinc-950">{{ nav.appearance.footer.cta.title }}</h2>{{/ if }}
-        {{# if nav.appearance.footer.cta.text }}<p class="mt-2 text-base leading-relaxed">{{ nav.appearance.footer.cta.text }}</p>{{/ if }}
-      </div>
-      <a href="{{ nav.appearance.footer.cta.url }}"
-         class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-white px-6 py-3 text-sm font-semibold text-zinc-950 no-underline shadow-lg shadow-black/20 transition hover:-translate-y-px hover:bg-zinc-100
-                group-data-[tone=light]/footer:bg-brand group-data-[tone=light]/footer:text-white group-data-[tone=light]/footer:shadow-brand/25 group-data-[tone=light]/footer:hover:brightness-110">{{ nav.appearance.footer.cta.label }}</a>
-    </div>
-    {{/ if }}
+<footer data-designed="claude" class="lining-nums bg-[#f2ede3] pt-14 text-[#b8ad99] sm:pt-20">
+  <div aria-hidden="true">
+    <div class="mx-auto h-3 w-[calc(100%-4rem)] max-w-[80rem] bg-[#d9d0bf] sm:h-3.5 sm:w-[calc(100%-8rem)]"></div>
+    <div class="mx-auto h-3 w-[calc(100%-2rem)] max-w-[84rem] bg-[#c2b7a1] sm:h-3.5 sm:w-[calc(100%-4rem)]"></div>
+    <div class="h-3 bg-[#a3967d] sm:h-3.5"></div>
+  </div>
 
-    <div class="grid gap-12 md:grid-cols-2 lg:grid-flow-col lg:grid-cols-[1.4fr] lg:auto-cols-fr
-                group-data-[layout=minimal]/footer:hidden
-                group-data-[layout=centered]/footer:flex group-data-[layout=centered]/footer:flex-col group-data-[layout=centered]/footer:items-center group-data-[layout=centered]/footer:text-center">
-      <div class="flex flex-col gap-5 group-data-[layout=centered]/footer:items-center">
-        <a href="/" class="inline-flex min-h-11 items-center gap-2.5 text-[1.15rem] font-bold tracking-tight text-white no-underline group-data-[tone=light]/footer:text-zinc-950">
-          {{# if nav.appearance.footer.logo }}<img src="{{ nav.appearance.footer.logo }}" alt="{{ site.brand.logoText }}" class="block h-9 w-auto max-w-52 object-contain">{{ else }}
-          {{# if site.brand.logoMark }}<img src="{{ site.brand.logoMark }}" alt="" width="32" height="32" class="size-8 rounded-[0.6rem] ring-1 ring-white/10">{{/ if }}
-          {{ site.brand.logoText }}{{/ if }}
+  <div class="bg-[#1c1a17] [&_:focus-visible]:outline-[#f2ede3]">
+    <div class="mx-auto max-w-[88rem] px-5 pt-14 sm:px-8 sm:pt-16">
+      <div class="h-[5px] border-y border-[#f2ede3]/30" aria-hidden="true"></div>
+      <div class="flex flex-col items-center gap-5 py-9 text-center sm:py-11">
+        <a href="/" class="inline-flex min-h-11 max-w-full items-center gap-3.5 text-[#f2ede3] no-underline">
+          {{# if site.brand.logoDark }}<img src="{{ nav.appearance.footer.logoOnDark }}" alt="{{ site.brand.logoText }}" class="block h-12 w-auto max-w-60 object-contain">{{ else }}{{# if nav.appearance.footer.logoOnLight }}<span class="inline-flex items-center bg-[#f2ede3] px-5 py-3"><img src="{{ nav.appearance.footer.logoOnLight }}" alt="{{ site.brand.logoText }}" class="block h-10 w-auto max-w-56 object-contain"></span>{{ else }}
+          {{# if site.brand.logoMark }}<img src="{{ site.brand.logoMark }}" alt="" width="36" height="36" class="size-9 shrink-0 bg-[#f2ede3] object-contain p-1">{{/ if }}
+          <span class="text-balance [font-family:Cormorant_Garamond,Georgia,serif] text-[clamp(1.6rem,4vw,2.6rem)] font-medium uppercase leading-none tracking-[0.12em]">{{ site.brand.logoText }}</span>{{/ if }}{{/ if }}
         </a>
-        {{# if nav.appearance.footer.showTagline }}{{# if site.footerTagline }}<p class="max-w-[36ch] leading-relaxed">{{ site.footerTagline }}{{# if site.foundedYear }} Since {{ site.foundedYear }}.{{/ if }}</p>{{/ if }}{{/ if }}
-        {{# if nav.appearance.footer.showContact }}
-        <p class="-my-2 flex flex-col leading-snug group-data-[layout=centered]/footer:items-center">
-          {{# if site.contact.phone }}<a href="tel:{{ site.contact.phone }}" class="flex min-h-11 w-fit items-center gap-2.5 text-zinc-300 no-underline transition-colors hover:text-white group-data-[theme=brand]/footer:text-white group-data-[tone=light]/footer:text-zinc-700 group-data-[tone=light]/footer:hover:text-zinc-950"><svg class="size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>{{ site.contact.phone }}</a>{{/ if }}
-          {{# if site.contact.email }}<a href="mailto:{{ site.contact.email }}" class="flex min-h-11 w-fit items-center gap-2.5 text-zinc-300 no-underline transition-colors hover:text-white group-data-[theme=brand]/footer:text-white group-data-[tone=light]/footer:text-zinc-700 group-data-[tone=light]/footer:hover:text-zinc-950"><svg class="size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>{{ site.contact.email }}</a>{{/ if }}
-          {{# if site.contact.whatsappUrl }}<a href="{{ site.contact.whatsappUrl }}" class="flex min-h-11 w-fit items-center gap-2.5 text-zinc-300 no-underline transition-colors hover:text-white group-data-[theme=brand]/footer:text-white group-data-[tone=light]/footer:text-zinc-700 group-data-[tone=light]/footer:hover:text-zinc-950"><svg class="size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.7-5A9 9 0 1 1 8 19.3z"/></svg>{{ site.contact.whatsapp }}</a>{{/ if }}
-          {{# if site.contact.address }}<span class="flex min-h-8 items-start gap-2.5 py-1"><svg class="mt-0.5 size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>{{ site.contact.address }}</span>{{/ if }}
-          {{# if site.contact.hours }}<span class="flex min-h-8 items-start gap-2.5 py-1"><svg class="mt-0.5 size-4 shrink-0 opacity-70" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>{{ site.contact.hours }}</span>{{/ if }}
-        </p>
-        {{/ if }}
-        {{# if nav.appearance.footer.showSocial }}{{# if nav.social }}
-        <ul class="flex flex-wrap gap-2" aria-label="Social media">
-          {{# each nav.social }}
-          <li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}"
-                 class="inline-flex size-10 items-center justify-center rounded-full bg-white/5 text-zinc-300 no-underline ring-1 ring-white/10 transition hover:-translate-y-px hover:bg-brand hover:text-white hover:ring-brand
-                        group-data-[theme=brand]/footer:bg-white/10 group-data-[theme=brand]/footer:text-white
-                        group-data-[tone=light]/footer:bg-zinc-200/70 group-data-[tone=light]/footer:text-zinc-600 group-data-[tone=light]/footer:hover:bg-zinc-200 group-data-[tone=light]/footer:hover:text-zinc-950"><svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">{{{ svg }}}</svg></a></li>
-          {{/ each }}
-        </ul>
-        {{/ if }}{{/ if }}
+        {{# if nav.appearance.footer.showTagline }}{{# if site.footerTagline }}<p class="max-w-2xl text-pretty [font-family:Cormorant_Garamond,Georgia,serif] text-xl italic leading-snug text-[#e7dfcf]">{{ site.footerTagline }}</p>{{/ if }}{{/ if }}
+        {{# if site.foundedYear }}<p class="text-[0.68rem] font-semibold uppercase tracking-[0.32em]">Founded {{ site.foundedYear }}</p>{{/ if }}
       </div>
+      <div class="h-px bg-[#f2ede3]/30" aria-hidden="true"></div>
 
-      <div class="contents group-data-[layout=centered]/footer:flex group-data-[layout=centered]/footer:flex-wrap group-data-[layout=centered]/footer:justify-center group-data-[layout=centered]/footer:gap-x-16 group-data-[layout=centered]/footer:gap-y-10">
-        {{# each nav.footer }}
-        <div>
-          <h5 class="mb-4 text-[0.95rem] font-semibold tracking-tight text-white group-data-[tone=light]/footer:text-zinc-950">{{ title }}</h5>
-          <ul class="grid gap-2.5">
-            {{# each links }}
-            <li><a href="{{ url }}"{{# if external }} target="_blank" rel="noopener"{{/ if }} class="text-zinc-400 no-underline transition-colors hover:text-white group-data-[theme=brand]/footer:text-white/80 group-data-[theme=brand]/footer:hover:text-white group-data-[tone=light]/footer:text-zinc-600 group-data-[tone=light]/footer:hover:text-zinc-950">{{ label }}</a></li>
-            {{/ each }}
-          </ul>
+      {{# if nav.appearance.footer.showContact }}{{# if nav.appearance.footer.hasContact }}
+      <dl class="grid border-b border-[#f2ede3]/15 sm:grid-cols-2 lg:grid-cols-4">
+        {{# if site.contact.hours }}<div class="border-[#f2ede3]/15 py-6 max-lg:border-b sm:pr-6 lg:border-r lg:px-6 lg:first:pl-0"><dt class="text-[0.66rem] font-semibold uppercase tracking-[0.28em]">Opening hours</dt><dd class="mt-2 [font-family:Cormorant_Garamond,Georgia,serif] text-[1.35rem] font-medium leading-snug text-[#f2ede3]">{{ site.contact.hours }}</dd></div>{{/ if }}
+        {{# if site.contact.address }}<div class="border-[#f2ede3]/15 py-6 max-lg:border-b sm:pr-6 lg:border-r lg:px-6 lg:first:pl-0"><dt class="text-[0.66rem] font-semibold uppercase tracking-[0.28em]">Find us</dt><dd class="mt-2 [font-family:Cormorant_Garamond,Georgia,serif] text-[1.35rem] font-medium leading-snug text-[#f2ede3]">{{ site.contact.address }}</dd></div>{{/ if }}
+        {{# if site.contact.phone }}<div class="border-[#f2ede3]/15 py-6 max-lg:border-b sm:pr-6 lg:border-r lg:px-6 lg:first:pl-0"><dt class="text-[0.66rem] font-semibold uppercase tracking-[0.28em]">Call the front desk</dt><dd class="mt-2"><a href="tel:{{ site.contact.phone }}" class="[font-family:Cormorant_Garamond,Georgia,serif] text-[1.35rem] font-medium text-[#f2ede3] no-underline decoration-1 underline-offset-4 hover:underline">{{ site.contact.phone }}</a></dd></div>{{/ if }}
+        {{# if site.contact.email }}<div class="min-w-0 py-6 max-lg:border-b max-lg:border-[#f2ede3]/15 lg:px-6 lg:first:pl-0"><dt class="text-[0.66rem] font-semibold uppercase tracking-[0.28em]">Write to us</dt><dd class="mt-2"><a href="mailto:{{ site.contact.email }}" class="break-all [font-family:Cormorant_Garamond,Georgia,serif] text-[1.35rem] font-medium text-[#f2ede3] no-underline decoration-1 underline-offset-4 hover:underline">{{ site.contact.email }}</a></dd></div>{{/ if }}
+        {{# if site.contact.whatsappUrl }}<div class="py-6 max-lg:border-b max-lg:border-[#f2ede3]/15 lg:px-6"><dt class="text-[0.66rem] font-semibold uppercase tracking-[0.28em]">WhatsApp</dt><dd class="mt-2"><a href="{{ site.contact.whatsappUrl }}" class="[font-family:Cormorant_Garamond,Georgia,serif] text-[1.35rem] font-medium text-[#f2ede3] no-underline hover:underline">{{ site.contact.whatsapp }}</a></dd></div>{{/ if }}
+      </dl>
+      {{/ if }}{{/ if }}
+
+      <div class="flex flex-col gap-10 py-12 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
+        <div class="flex flex-wrap gap-x-16 gap-y-10">
+          {{# each nav.footer }}
+          <div>
+            <p class="text-[0.66rem] font-semibold uppercase tracking-[0.28em] text-[#f2ede3]">{{ title }}</p>
+            <ul class="mt-4 grid gap-0.5">
+              {{# each links }}
+              <li><a href="{{ url }}"{{# if external }} target="_blank" rel="noopener"{{/ if }} class="inline-flex min-h-10 items-center [font-family:Cormorant_Garamond,Georgia,serif] text-[1.3rem] font-medium text-[#e7dfcf] no-underline decoration-brand decoration-2 underline-offset-[6px] transition-colors hover:text-white hover:underline">{{ label }}</a></li>
+              {{/ each }}
+            </ul>
+          </div>
+          {{/ each }}
         </div>
-        {{/ each }}
+        <div class="flex flex-col gap-10 lg:items-end">
+          {{# if nav.header.cta }}
+          <a href="{{ nav.header.cta.url }}" class="group/fc inline-flex max-w-full items-baseline gap-4 [font-family:Cormorant_Garamond,Georgia,serif] text-[clamp(2.2rem,4.5vw,3.6rem)] font-medium italic leading-none text-[#f2ede3] no-underline decoration-[#cdb06e] decoration-2 underline-offset-[10px] hover:underline">
+            {{ nav.header.cta.label }}<span aria-hidden="true" class="text-[0.6em] not-italic text-[#cdb06e] transition-transform group-hover/fc:translate-x-1.5">→</span>
+          </a>
+          {{/ if }}
+          {{# if nav.appearance.footer.showSocial }}{{# if nav.social }}
+          <div class="lg:text-right">
+            <p class="text-[0.66rem] font-semibold uppercase tracking-[0.28em] text-[#f2ede3]">Follow us</p>
+            <ul class="mt-4 flex flex-wrap gap-2 lg:justify-end" aria-label="Social media">
+              {{# each nav.social }}
+              <li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}" class="inline-flex size-11 items-center justify-center border border-[#f2ede3]/25 text-[#e7dfcf] no-underline transition-colors hover:border-brand hover:bg-brand hover:text-white"><svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">{{{ svg }}}</svg></a></li>
+              {{/ each }}
+            </ul>
+          </div>
+          {{/ if }}{{/ if }}
+        </div>
       </div>
     </div>
 
-    <div class="mt-16 flex flex-col gap-4 border-t border-white/10 pt-6 text-[0.8rem] sm:flex-row sm:items-center sm:justify-between group-data-[theme=brand]/footer:border-white/20 group-data-[tone=light]/footer:border-zinc-200
-                group-data-[layout=minimal]/footer:mt-0 group-data-[layout=minimal]/footer:border-t-0 group-data-[layout=minimal]/footer:pt-0
-                group-data-[layout=centered]/footer:items-center group-data-[layout=centered]/footer:text-center sm:group-data-[layout=centered]/footer:flex-col">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-        <a href="/" class="hidden items-center gap-2 font-semibold text-white no-underline group-data-[layout=minimal]/footer:inline-flex group-data-[tone=light]/footer:text-zinc-950">
-          {{# if nav.appearance.footer.logo }}<img src="{{ nav.appearance.footer.logo }}" alt="{{ site.brand.logoText }}" class="block h-6 w-auto max-w-40 object-contain">{{ else }}
-          {{# if site.brand.logoMark }}<img src="{{ site.brand.logoMark }}" alt="" width="22" height="22" class="size-5.5 rounded-md">{{/ if }}
-          {{ site.brand.logoText }}{{/ if }}
-        </a>
+    <div class="border-t border-[#f2ede3]/15">
+      <div class="mx-auto flex max-w-[88rem] flex-col gap-4 px-5 py-6 text-[0.75rem] tracking-wide sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <p>© {{ site.year }} {{# if nav.appearance.footer.copyright }}{{ nav.appearance.footer.copyright }}{{ else }}{{ site.name }}. All rights reserved.{{/ if }}</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-5 group-data-[layout=centered]/footer:justify-center">
-        <ul class="flex flex-wrap gap-5">
-          {{# each nav.legal }}<li><a href="{{ url }}" class="text-zinc-400 no-underline transition-colors hover:text-white group-data-[theme=brand]/footer:text-white/80 group-data-[theme=brand]/footer:hover:text-white group-data-[tone=light]/footer:text-zinc-600 group-data-[tone=light]/footer:hover:text-zinc-950">{{ label }}</a></li>{{/ each }}
+        <ul class="flex flex-wrap gap-x-6 gap-y-2">
+          {{# each nav.legal }}<li><a href="{{ url }}" class="inline-flex min-h-8 items-center text-[#b8ad99] no-underline transition-colors hover:text-white">{{ label }}</a></li>{{/ each }}
         </ul>
-        {{# if nav.appearance.footer.showSocial }}{{# if nav.social }}
-        <ul class="hidden gap-1.5 group-data-[layout=minimal]/footer:flex" aria-label="Social media">
-          {{# each nav.social }}
-          <li><a href="{{ url }}" target="_blank" rel="noopener" aria-label="{{ label }}" class="inline-flex size-8 items-center justify-center rounded-full text-zinc-400 no-underline transition-colors hover:text-white group-data-[theme=brand]/footer:text-white/80 group-data-[tone=light]/footer:text-zinc-600 group-data-[tone=light]/footer:hover:text-zinc-950"><svg viewBox="0 0 24 24" aria-hidden="true" class="size-4">{{{ svg }}}</svg></a></li>
-          {{/ each }}
-        </ul>
-        {{/ if }}{{/ if }}
       </div>
     </div>
   </div>

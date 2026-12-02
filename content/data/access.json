@@ -1,0 +1,45 @@
+{
+  "_comment": "Access information on the Visit page: what's in place for disabled visitors and anyone who needs things a little easier.",
+  "items": [
+    {
+      "title": "Step-free entrance",
+      "text": "The side entrance has a ramp and an automatic door. The front steps have handrails on both sides.",
+      "sample": true
+    },
+    {
+      "title": "A lift to every floor",
+      "text": "The lift is beside the front desk and reaches every gallery.",
+      "sample": true
+    },
+    {
+      "title": "Wheelchairs and stools",
+      "text": "Two wheelchairs and folding gallery stools are free to borrow from the front desk.",
+      "sample": true
+    },
+    {
+      "title": "Large print and audio",
+      "text": "Large-print guides for every exhibition, and an audio guide with full transcripts.",
+      "sample": true
+    },
+    {
+      "title": "Quiet mornings",
+      "text": "On the first Sunday of the month we open an hour early, with the lights and sounds turned down.",
+      "sample": true
+    },
+    {
+      "title": "Carers come free",
+      "text": "Companions and carers come in free with the person they support.",
+      "sample": true
+    },
+    {
+      "title": "Assistance dogs",
+      "text": "Assistance dogs are welcome everywhere. Ask at the front desk for a water bowl.",
+      "sample": true
+    },
+    {
+      "title": "Accessible toilets",
+      "text": "On every floor, and a toilet with a changing bench and hoist on the lower ground.",
+      "sample": true
+    }
+  ]
+}

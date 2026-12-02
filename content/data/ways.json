@@ -1,0 +1,30 @@
+{
+  "_comment": "Ways to give to the museum on Support us. All of them happen in person, by phone, by post or by email: the site takes no payments.",
+  "items": [
+    {
+      "title": "Give on your visit",
+      "text": "Our donation boxes are by the front door and on every floor. Every coin goes towards caring for the collection.",
+      "sample": true
+    },
+    {
+      "title": "Give by phone or post",
+      "text": "Call the front desk to give by card, or send a cheque made out to the museum. We’ll thank you in writing.",
+      "sample": true
+    },
+    {
+      "title": "Adopt an object",
+      "text": "From £25 a year you can pay for the care of an object you love. We’ll send you its story and a photograph.",
+      "sample": true
+    },
+    {
+      "title": "A gift in your will",
+      "text": "Gifts in wills have bought some of our best-loved paintings. Ask us for a confidential conversation.",
+      "sample": true
+    },
+    {
+      "title": "Through your business",
+      "text": "Sponsor an exhibition, a season of school sessions or a late opening, and bring your team behind the scenes.",
+      "sample": true
+    }
+  ]
+}

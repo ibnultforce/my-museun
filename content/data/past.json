@@ -1,0 +1,41 @@
+{
+  "_comment": "Exhibitions that have closed, newest first, on the Exhibitions page.",
+  "items": [
+    {
+      "year": "2026",
+      "title": "The Button Box",
+      "subtitle": "Small fastenings, big stories",
+      "sample": true
+    },
+    {
+      "year": "2026",
+      "title": "Brick by Brick",
+      "subtitle": "Building the terraces, 1870 to 1914",
+      "sample": true
+    },
+    {
+      "year": "2025",
+      "title": "Lantern Slides",
+      "subtitle": "The town in glass, 1890 to 1930",
+      "sample": true
+    },
+    {
+      "year": "2025",
+      "title": "A Year of Weather",
+      "subtitle": "One diary, three hundred and sixty-five skies",
+      "sample": true
+    },
+    {
+      "year": "2024",
+      "title": "Shop Windows",
+      "subtitle": "The high street remembered",
+      "sample": true
+    },
+    {
+      "year": "2024",
+      "title": "Common Ground",
+      "subtitle": "Allotments and the people who grow them",
+      "sample": true
+    }
+  ]
+}

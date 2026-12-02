@@ -3,8 +3,24 @@
   "header": {
     "items": [
       {
-        "label": "Blog",
-        "url": "/blog.html"
+        "label": "Exhibitions",
+        "url": "/exhibitions.html"
+      },
+      {
+        "label": "What’s on",
+        "url": "/whats-on.html"
+      },
+      {
+        "label": "Collection",
+        "url": "/collection.html"
+      },
+      {
+        "label": "Learning",
+        "url": "/learning.html"
+      },
+      {
+        "label": "Support us",
+        "url": "/support.html"
       },
       {
         "label": "About",
@@ -12,27 +28,20 @@
       }
     ],
     "cta": {
-      "label": "Contact us",
-      "url": "/contact.html"
+      "label": "Plan your visit",
+      "url": "/visit.html"
     }
   },
   "footer": [
     {
-      "title": "Pages",
+      "title": "Explore",
       "links": [
         {
-          "label": "About",
-          "url": "/about.html"
-        },
-        {
-          "label": "Blog",
-          "url": "/blog.html"
-        },
-        {
-          "label": "Contact",
-          "url": "/contact.html"
+          "label": "Home",
+          "url": "/"
         }
-      ]
+      ],
+      "auto": true
     }
   ],
   "legal": [
@@ -51,14 +60,16 @@
       "layout": "right",
       "sticky": true,
       "style": "floating",
+      "transparent": false,
       "shrink": true
     },
     "footer": {
       "theme": "dark",
+      "layout": "columns",
       "showTagline": true,
       "showContact": true,
-      "copyright": "",
-      "showSocial": true
+      "showSocial": true,
+      "copyright": ""
     }
   }
 }

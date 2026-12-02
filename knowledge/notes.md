@@ -24,3 +24,9 @@ appear on the site belong in site.config.json or content/data/, not here.
 ## Avoid
 
 <!-- e.g. - Don't mention pricing on service pages. -->
+
+## Site profile
+
+<!-- Written by the setup questions. Change anything here and the AI follows it from then on. -->
+- Kind of website: Other business
+- Pages: Home (/)

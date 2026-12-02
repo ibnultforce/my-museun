@@ -1,0 +1,25 @@
+{
+  "_comment": "How to get to the museum, on the Visit page and Contact page.",
+  "items": [
+    {
+      "how": "By train",
+      "text": "The station is a ten-minute walk. Turn left outside, follow the river path and cross at the bridge into the square.",
+      "sample": true
+    },
+    {
+      "how": "By bus",
+      "text": "Buses 4, 12 and 15 stop on Market Street, two minutes from our door.",
+      "sample": true
+    },
+    {
+      "how": "By car",
+      "text": "The Riverside car park is a five-minute walk (pay and display). Two Blue Badge spaces are right outside the side entrance.",
+      "sample": true
+    },
+    {
+      "how": "By bike",
+      "text": "Cycle stands for twelve bikes beside the side entrance, under cover.",
+      "sample": true
+    }
+  ]
+}

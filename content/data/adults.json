@@ -1,0 +1,33 @@
+{
+  "_comment": "Courses and sessions for adults, care homes and community groups, on the Learning page.",
+  "items": [
+    {
+      "title": "Evening courses",
+      "when": "Spring and autumn",
+      "text": "Six-week courses on drawing, local history and caring for old photographs, taught by our curators.",
+      "price": "£60 a course",
+      "sample": true
+    },
+    {
+      "title": "Memory boxes",
+      "when": "To borrow",
+      "text": "Boxes of everyday things from the 1950s to the 1980s for care homes and memory groups to borrow for a month.",
+      "price": "Free",
+      "sample": true
+    },
+    {
+      "title": "Relaxed mornings",
+      "when": "Second Tuesday of the month",
+      "text": "A gentle visit with tea, a quiet gallery and objects to hold, for people living with dementia and the people who care for them.",
+      "price": "Free",
+      "sample": true
+    },
+    {
+      "title": "Talks for your group",
+      "when": "By arrangement",
+      "text": "A curator comes to your club, society or workplace with objects and stories from the collection.",
+      "price": "£50 a talk",
+      "sample": true
+    }
+  ]
+}

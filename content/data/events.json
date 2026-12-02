@@ -1,0 +1,65 @@
+{
+  "_comment": "Dated talks, tours, workshops and late openings, soonest first, on the homepage and What's on. These are listings only: price says how to come (free, pay on the door, or call or email to save a place).",
+  "items": [
+    {
+      "weekday": "Thu",
+      "day": "11",
+      "month": "Dec",
+      "time": "6pm–9pm",
+      "title": "Late: Small Hours by lamplight",
+      "summary": "The exhibition after closing time, with lantern-lit tours every half hour, music in the hall and the café open late.",
+      "type": "Late opening",
+      "where": "The whole museum",
+      "price": "£6 on the door",
+      "sample": true
+    },
+    {
+      "weekday": "Sat",
+      "day": "13",
+      "month": "Dec",
+      "time": "11am–3pm",
+      "title": "Handling table: under the floorboards",
+      "summary": "Hold a clay pipe, a child’s shoe and a Georgian penny from the mill dig, with the archaeologist who found them.",
+      "type": "Drop in",
+      "where": "Gallery 1",
+      "price": "Free",
+      "sample": true
+    },
+    {
+      "weekday": "Tue",
+      "day": "16",
+      "month": "Dec",
+      "time": "1pm",
+      "title": "Lunchtime talk: the lamplighters",
+      "summary": "Forty minutes on the men who lit the town’s lamps by hand, and the diary one of them kept for thirty years.",
+      "type": "Talk",
+      "where": "Lecture room",
+      "price": "Free, no need to book",
+      "sample": true
+    },
+    {
+      "weekday": "Sat",
+      "day": "20",
+      "month": "Dec",
+      "time": "10:30am",
+      "title": "Print a paper bird",
+      "summary": "A family workshop: carve a simple block, ink it up and print a bird to take home. For ages five and up, with a grown-up.",
+      "type": "Family workshop",
+      "where": "Learning studio",
+      "price": "£3 a child, call to save a place",
+      "sample": true
+    },
+    {
+      "weekday": "Sun",
+      "day": "4",
+      "month": "Jan",
+      "time": "2pm",
+      "title": "Curator’s tour: Paper Birds",
+      "summary": "A slow walk round the prints with the curator who chose them, and the stories behind the three that nearly didn’t make it.",
+      "type": "Tour",
+      "where": "Gallery 2",
+      "price": "Included in admission",
+      "sample": true
+    }
+  ]
+}

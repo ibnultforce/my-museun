@@ -1,0 +1,29 @@
+{
+  "_comment": "Volunteer roles on Support us. People ask about them by phone or email.",
+  "items": [
+    {
+      "title": "Gallery guide",
+      "time": "A morning or afternoon a week",
+      "text": "Welcome visitors, answer questions and, once you’re ready, lead the Tuesday tour.",
+      "sample": true
+    },
+    {
+      "title": "Collections volunteer",
+      "time": "One day a week",
+      "text": "Clean, number, measure and photograph objects in the stores, alongside the curators.",
+      "sample": true
+    },
+    {
+      "title": "Learning helper",
+      "time": "Term time and holidays",
+      "text": "Help our educators with school sessions and the noisiest, happiest holiday workshops.",
+      "sample": true
+    },
+    {
+      "title": "Garden and grounds",
+      "time": "When it suits you",
+      "text": "Look after the courtyard garden and the planters on the front steps.",
+      "sample": true
+    }
+  ]
+}
