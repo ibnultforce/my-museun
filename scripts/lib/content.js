@@ -17,6 +17,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseFrontmatter, renderMarkdown, excerpt, readingTime } from './markdown.js';
+import { LOCKED_FIELDS, TRANSLATIONS_DIR, alternatesByUrl, menuPath, siteLanguages, translatedUrl } from './i18n.js';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
@@ -402,7 +403,16 @@ export function loadSite({ includeDrafts = false, includeFuture = false, overrid
     collections[name] = entries;
   }
 
-  const all = Object.values(collections).flat();
+  // Multilingual sites (lib/i18n.js): every page is in the site's own language, and its
+  // translations (content/translations/<code>/…) are pages of their own at /<code>/…, kept out of
+  // the collections so listings and menus stay in one language.
+  const languages = siteLanguages(site);
+  for (const entry of Object.values(collections).flat()) entry.lang = languages.primary.code;
+  const { translations, orphanTranslations } = loadTranslations({ site, collections, languages, includeDrafts, overrides });
+
+  const all = [...Object.values(collections).flat(), ...translations];
+  const alternates = alternatesByUrl(all, languages);
+  for (const entry of all) entry.alternates = alternates.get(entry.url) ?? null;
   const byUrl = new Map(all.map((entry) => [entry.url, entry]));
   const pageExists = linkTarget(byUrl);
 
@@ -410,7 +420,68 @@ export function loadSite({ includeDrafts = false, includeFuture = false, overrid
   // tree replaced them): those links are left out and listed in nav.missing, never built broken.
   const nav = pruneNavigation(buildNavigation(data.navigation || { header: { items: [] } }, collections, site), pageExists);
 
-  return { site, data, collections, nav, all, byUrl, pageExists };
+  return { site, data, collections, nav, all, byUrl, pageExists, languages, translations, orphanTranslations, menuTranslations: loadMenuTranslations(languages, overrides) };
+}
+
+/** Each language's menu wording (content/translations/<code>/menu.json): only string values; an unreadable file counts as none. */
+function loadMenuTranslations(languages, overrides) {
+  const out = {};
+  for (const language of languages.others) {
+    const file = path.join(ROOT, menuPath(language.code));
+    let labels = {};
+    try {
+      if (fs.existsSync(file) || overrides?.has(menuPath(language.code))) {
+        const parsed = JSON.parse(readText(file, overrides));
+        if (parsed && typeof parsed === 'object' && !Array.isArray(parsed)) {
+          labels = Object.fromEntries(Object.entries(parsed).filter(([k, v]) => typeof v === 'string' && v.trim() && k.trim()));
+        }
+      }
+    } catch {
+      labels = {};
+    }
+    out[language.code] = labels;
+  }
+  return out;
+}
+
+/**
+ * Every translation of a page that exists, for each of the site's other languages: the
+ * translation's own frontmatter and body, with the address, layout, order and date of the page it
+ * translates (LOCKED_FIELDS). A file with no page at its path is left out and listed in
+ * orphanTranslations (check.js warns about it).
+ */
+function loadTranslations({ site, collections, languages, includeDrafts, overrides }) {
+  const translations = [];
+  const orphanTranslations = [];
+  if (!languages.multilingual) return { translations, orphanTranslations };
+  for (const language of languages.others) {
+    for (const [name, config] of Object.entries(site.collections)) {
+      const rel = String(config.dir).replace(/^content\//, '').replace(/\/+$/, '');
+      const dir = path.join(ROOT, TRANSLATIONS_DIR, language.code, rel);
+      const sources = new Map(collections[name].map((entry) => [entry.sourceFile.split(path.sep).join('/'), entry]));
+      for (const file of listMarkdown(dir)) {
+        const source = sources.get(`content/${rel}/${file}`);
+        const translationFile = `${TRANSLATIONS_DIR}/${language.code}/${rel}/${file}`;
+        if (!source) {
+          orphanTranslations.push({ file: translationFile, lang: language.code });
+          continue;
+        }
+        const entry = loadEntry({ file, dir, collection: name, config, site, overrides });
+        for (const field of LOCKED_FIELDS) entry[field] = source[field];
+        entry.dateFormatted = source.dateFormatted;
+        entry.url = translatedUrl(source.url, language.code);
+        entry.absoluteUrl = `${site.url.replace(/\/$/, '')}${entry.url}`;
+        entry.lang = language.code;
+        entry.locale = language.locale;
+        entry.translationOf = source.url;
+        // A hash of only digits reads back as a number.
+        entry.sourceHash = entry.sourceHash === undefined || entry.sourceHash === null || entry.sourceHash === '' ? null : String(entry.sourceHash);
+        if (!includeDrafts && (entry.draft || entry.translationDraft === true)) continue;
+        translations.push(entry);
+      }
+    }
+  }
+  return { translations, orphanTranslations };
 }
 
 // Files the build writes besides pages, which internal links may point at.

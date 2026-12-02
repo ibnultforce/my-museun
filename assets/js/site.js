@@ -96,3 +96,16 @@
     page.classList.add(data.revealRoot);
   });
 })();
+
+// The language switcher (templates/partials/language-switcher.html) is a <details> dropdown:
+// a click outside it or Esc closes it, as a menu would.
+(function () {
+  var open = function () { return document.querySelectorAll('[data-language-switcher] details[open]'); };
+  document.addEventListener('click', function (event) {
+    open().forEach(function (d) { if (!d.contains(event.target)) d.open = false; });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    open().forEach(function (d) { d.open = false; d.querySelector('summary').focus(); });
+  });
+})();
