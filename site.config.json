@@ -111,16 +111,14 @@
       "0002-footer-sitemap-link"
     ]
   },
-  "agent": {
-    "endpoint": "http://localhost:4000/api/agent",
-    "key": "rM3sZaPJCnUi_pN407FRyqFf",
-    "name": "Site helper",
-    "greeting": "Hi! Can I help you find something?"
-  },
   "languages": [
     {
       "code": "bn",
       "label": "বাংলা"
+    },
+    {
+      "code": "de",
+      "label": "Deutsch"
     }
   ]
 }
