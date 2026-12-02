@@ -120,5 +120,9 @@
       "code": "de",
       "label": "Deutsch"
     }
-  ]
+  ],
+  "languageMenu": {
+    "show": true,
+    "remember": true
+  }
 }
